@@ -20,3 +20,12 @@ La página salta la **portada** del PDF (página 1, «My Time · MENÚ») porque
 - `logo.png`, `apple-touch-icon.png`, `favicon-32.png` — logo dorado.
 
 Este repositorio es público a propósito: solo contiene el menú, nada del punto de venta.
+
+## Ruleta del aniversario
+
+Página aparte para rifar servicios el día del aniversario: **https://mytimesalonycafe1-source.github.io/menu-mytime/ruleta/**
+
+- `ruleta/index.html` — la ruleta (los premios se editan en la misma página y se guardan en el iPad).
+- `ruleta/logo-mytime.png` — logo del centro de la ruleta.
+
+No la enlaza el menú ni el QR; solo abre quien tenga la dirección.
