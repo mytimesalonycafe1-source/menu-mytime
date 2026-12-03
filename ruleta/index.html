@@ -180,8 +180,8 @@ dialog::backdrop{background:rgba(251,250,247,.8);backdrop-filter:blur(4px);-webk
 
 <script>
 {
-const KEY='mt-ruleta-v2';
-const DEF={prizes:[["Diseño de ceja con pinza",15],["Laminado de ceja",15],["Ampolleta Kevin Murphy",10],["Estilizado con Dyson",15],["Epic Shellac CND",2.5],["Pedicure Shellac CND",2.5]].map(([name,pct])=>({name,pct})),again:20,lose:20};
+const KEY='mt-ruleta-v3';
+const DEF={prizes:[["Diseño de ceja con pinza",15],["Laminado de ceja",15],["Ampolleta Kevin Murphy",10],["Estilizado con Dyson",15],["Epic Shellac CND",2.5],["Pedicure Shellac CND",2.5]].map(([name,pct])=>({name,pct})),again:25,lose:15};
 const PFILL=['#C9A45C','#9B7A3E','#F5EDD9','#6B5325','#E8D4B0','#B08A4A'];
 const DARKFILL=new Set(['#9B7A3E','#6B5325','#B08A4A']);
 const SPECIAL={again:{name:'Otra oportunidad',fill:'#0F0F10',ink:'#E8D4B0'},lose:{name:'Suerte para la próxima',fill:'#FFFFFF',ink:'#6B6660'}};
@@ -260,7 +260,7 @@ function spin(){
   for(const g of segs){r-=g.x.p;if(r<0){win=g;break}}
   const target=win.a+(win.b-win.a)*(.15+.7*rnd());
   const base=((rot%360)+360)%360,delta=((360-target)-base+720)%360;
-  const end=rot+delta+360*(reduce?1:6+Math.floor(rnd()*3)),start=rot,dur=reduce?1200:6500,t0=performance.now();
+  const end=rot+delta+360*(reduce?1:5+Math.floor(rnd()*2)),start=rot,dur=reduce?1200:10000,t0=performance.now();
   spinning=true;$('spin').disabled=true;current=win.x;
   const seg=360/nPegs;let lastPeg=Math.floor(start/seg);
   const step=now=>{
