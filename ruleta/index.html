@@ -17,11 +17,11 @@
 <style>
 /* VOICE occasion: aniversario del salón, elegante y luminoso, se proyecta en pantalla grande
    IDEA la ruleta como una pieza de papelería de MyTime: marfil, dorado y el logo M al centro
-   PICTURE la rueda grande, segmentos marfil/dorado, aguja dorada arriba, logo en el centro
+   PICTURE la rueda grande; premios en dorados, «Otra oportunidad» en negro, «Suerte para la próxima» en piedra, intercalados
    COLOUR crema #FBFAF7, tinta #0F0F10, dorado #9B7A3E, dorado claro #F5EDD9, borde #E8D4B0, piedra #E8E4DC
    TYPE Playfair Display + Inter (igual que el POS)
    LAYOUT horizontal: rueda a la izquierda, panel a la derecha; vertical: encabezado, rueda, panel */
-:root{color-scheme:light;--bg:#FBFAF7;--ivory:#F5F3EE;--stone:#E8E4DC;--ink:#0F0F10;--mute:#6B6660;--soft:#A19A90;--gold:#9B7A3E;--goldl:#F5EDD9;--goldb:#E8D4B0;--goldd:#6B5325;--white:#fff}
+:root{color-scheme:light;--bg:#FBFAF7;--ivory:#F5F3EE;--stone:#E8E4DC;--ink:#0F0F10;--mute:#6B6660;--soft:#A19A90;--gold:#9B7A3E;--goldl:#F5EDD9;--goldb:#E8D4B0;--goldd:#6B5325;--danger:#A64545}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(110% 80% at 28% 45%,#fff 0%,var(--bg) 45%,var(--ivory) 100%);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -31,11 +31,11 @@ body{margin:0;background:radial-gradient(110% 80% at 28% 45%,#fff 0%,var(--bg) 4
 #wheel{transform-origin:500px 500px}
 #needle{transition:transform .06s}
 .side{display:flex;flex-direction:column;gap:20px}
-.brand{display:flex;align-items:center;gap:16px}
-.brand img{width:clamp(64px,7vw,96px);height:auto}
-.brand .tag{font:italic 600 clamp(16px,1.6vw,20px)/1.2 "Playfair Display",Georgia,serif;color:var(--gold);border-left:1px solid var(--goldb);padding-left:16px}
-h1{font:700 clamp(40px,5vw,68px)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin:0;color:var(--ink)}
-.sub{color:var(--mute);margin:8px 0 0;font-size:18px}
+.head{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px)}
+.head .logo{width:clamp(64px,7vw,100px);height:auto;flex:none;padding-right:clamp(14px,1.6vw,22px);border-right:1px solid var(--goldb)}
+.tag{font:italic 600 clamp(15px,1.5vw,19px)/1.2 "Playfair Display",Georgia,serif;color:var(--gold);margin:0 0 4px}
+h1{font:700 clamp(32px,3.9vw,56px)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.sub{color:var(--mute);margin:6px 0 0;font-size:clamp(15px,1.4vw,18px)}
 .sub b{color:var(--gold);font-weight:600}
 .spin{appearance:none;border:0;border-radius:14px;background:var(--gold);color:#fff;font:600 clamp(22px,2.3vw,28px)/1 Inter,sans-serif;padding:22px 44px;min-height:64px;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(155,122,62,.28);align-self:flex-start;transition:background .15s}
 .spin:hover{background:var(--goldd)}
@@ -43,14 +43,22 @@ h1{font:700 clamp(40px,5vw,68px)/1.02 "Playfair Display",Georgia,serif;letter-sp
 .spin:disabled{background:var(--stone);color:var(--soft);box-shadow:none;cursor:default}
 .panel{background:#fff;border:1px solid var(--stone);border-radius:16px;padding:18px 20px}
 .panel h2{font:600 15px/1.2 Inter,sans-serif;color:var(--mute);margin:0 0 12px}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .list li{display:flex;align-items:center;gap:12px;font-size:17px}
+.list li.alt{color:var(--mute)}
+.list li.sep{border-top:1px solid var(--stone);padding-top:8px;margin-top:2px}
 .sw{width:16px;height:16px;border-radius:5px;flex:none;border:1px solid var(--goldb)}
 .list .n{margin-left:auto;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--goldl);border-radius:999px;padding:1px 10px;font-size:15px}
-.list li.out{color:var(--soft);text-decoration:line-through}
-.list li.out .n{background:var(--ivory);color:var(--soft)}
-.hist li{font-size:15px;color:var(--ink)}
-.hist time{color:var(--soft);margin-right:8px;font-variant-numeric:tabular-nums}
+.list li.alt .n{background:var(--ivory);color:var(--mute)}
+.hist{gap:0}
+.hist li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;column-gap:10px;row-gap:2px;line-height:1.25;align-items:baseline;padding:8px 0;border-top:1px solid var(--ivory)}
+.hist li:first-child{border-top:0}
+.hist li.new{background:linear-gradient(90deg,var(--goldl),transparent);border-radius:8px}
+.hist .no{color:var(--soft);font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+.hist .who{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.hist .pz{grid-column:2;color:var(--gold);font:italic 600 16px/1.25 "Playfair Display",Georgia,serif}
+.hist time{grid-column:3;grid-row:1;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hist .empty{display:block;color:var(--soft);font-size:16px;border:0;padding:4px 0}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
 .ghost{appearance:none;background:#fff;border:1px solid var(--stone);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;font:500 15px Inter,sans-serif;cursor:pointer}
 .ghost:hover{border-color:var(--goldb);background:var(--goldl)}
@@ -61,16 +69,39 @@ dialog::backdrop{background:rgba(251,250,247,.8);backdrop-filter:blur(4px);-webk
 .win img{width:84px;margin:0 auto 6px;display:block}
 .win .k{color:var(--gold);font:italic 600 22px "Playfair Display",Georgia,serif;margin:0}
 .win .p{font:700 clamp(42px,6vw,76px)/1.04 "Playfair Display",Georgia,serif;letter-spacing:-.02em;color:var(--ink);margin:10px 0 24px}
+.win .m{color:var(--mute);font-size:18px;margin:-10px 0 8px}
 .win input,.ed input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--stone);border-radius:10px;padding:12px 14px;min-height:44px;width:100%}
 .win input:focus,.ed input:focus{outline:2px solid var(--goldb);border-color:var(--gold)}
 .win .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .win .row .spin{align-self:auto}
 .ed h2{font:700 30px/1.1 "Playfair Display",serif;margin:0 0 6px}
-.ed .r{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:8px;margin-bottom:8px}
-.ed .r input[type=number]{text-align:center}
-.x{appearance:none;background:#fff;border:1px solid var(--stone);color:#A64545;border-radius:10px;font-size:20px;cursor:pointer}
-.ed .foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+.ed h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:16px 0 8px}
+.ed .r{display:grid;grid-template-columns:minmax(0,1fr) 96px 44px;gap:8px;margin-bottom:8px;align-items:center}
+.ed .r.fixed{grid-template-columns:minmax(0,1fr) 96px 44px}
+.ed .r .lbl{font-size:16px;padding-left:4px}
+.ed .pc{position:relative}
+.ed .pc input{text-align:right;padding-right:28px}
+.ed .pc::after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.x{appearance:none;background:#fff;border:1px solid var(--stone);color:var(--danger);border-radius:10px;font-size:20px;cursor:pointer;min-height:44px}
+.ed .sum{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:16px;font-variant-numeric:tabular-nums}
+.ed .sum b{font-weight:600}
+.ed .err{color:var(--danger);font-size:15px;margin:8px 0 0;min-height:1.4em}
+.ed .foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:10px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media(min-width:821px) and (orientation:landscape){
+.app{height:100dvh;min-height:0;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch}
+.wheelbox{align-self:center;max-width:min(calc(100dvh - 40px),900px)}
+.side{min-height:0;gap:clamp(10px,1.4vh,18px);justify-content:flex-start}
+.spin.main{align-self:stretch;padding-block:clamp(14px,2.2vh,22px);min-height:56px}
+.panel{padding:clamp(10px,1.6vh,18px) 18px}
+.panel h2{margin-bottom:8px}
+#plist{gap:clamp(2px,.7vh,8px)}
+#plist li{font-size:clamp(15px,1.4vw,18px)}
+#hpanel{flex:1 1 0;min-height:120px;display:flex;flex-direction:column}
+#hlist{overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain}
+.tools{flex-wrap:nowrap}
+.tools .ghost{flex:1;padding-inline:10px}
+}
 @media(max-width:820px),(orientation:portrait){.app{grid-template-columns:minmax(0,1fr);align-content:start}.wheelbox{max-width:min(92vw,58vh);order:2}.side{display:contents}.head{order:1}.spin.main{order:3;align-self:stretch}.panel,.tools,.note{order:4}}
 </style>
 </head>
@@ -99,19 +130,17 @@ dialog::backdrop{background:rgba(251,250,247,.8);backdrop-filter:blur(4px);-webk
 
   <section class="side">
     <div class="head">
-      <div class="brand"><img src="logo-mytime.png" alt="My Time, salón y café"><span class="tag">Celebramos nuestro aniversario</span></div>
-      <h1 style="margin-top:18px">Rifa de aniversario</h1>
-      <p class="sub" id="sub"></p>
+      <img class="logo" src="logo-mytime.png" alt="My Time, salón y café">
+      <div><p class="tag">Celebramos nuestro aniversario</p><h1>Rifa de aniversario</h1><p class="sub" id="sub"></p></div>
     </div>
     <button class="spin main" id="spin">Girar la ruleta</button>
-    <div class="panel"><h2>Premios por rifar</h2><ul class="list" id="plist"></ul></div>
-    <div class="panel" id="hpanel" hidden><h2>Ganadoras</h2><ul class="list hist" id="hlist"></ul></div>
+    <div class="panel"><h2>Premios</h2><ul class="list" id="plist"></ul></div>
+    <div class="panel" id="hpanel"><h2 id="htitle">Ganadoras</h2><ol class="list hist" id="hlist"></ol></div>
     <div class="tools">
       <button class="ghost" id="edit">Editar premios</button>
       <button class="ghost" id="full">Pantalla completa</button>
       <button class="ghost" id="snd" aria-pressed="true">Sonido: sí</button>
     </div>
-    <p class="note">Premios de ejemplo; edítalos antes del evento. La lista se guarda en este iPad.</p>
   </section>
 </main>
 <canvas id="fx"></canvas>
@@ -119,22 +148,29 @@ dialog::backdrop{background:rgba(251,250,247,.8);backdrop-filter:blur(4px);-webk
 <dialog id="winDlg">
   <div class="win">
     <img src="logo-mytime.png" alt="">
-    <p class="k">¡Felicidades! Ganaste</p>
+    <p class="k" id="wk"></p>
     <p class="p" id="wp"></p>
+    <p class="m" id="wm" hidden></p>
     <input id="wname" placeholder="Nombre de la ganadora (opcional)" autocomplete="off">
     <div class="row">
-      <button class="spin" id="give">Entregar premio</button>
-      <button class="ghost" id="undo">No cuenta, volver a girar</button>
+      <button class="spin" id="give"></button>
+      <button class="ghost" id="undo"></button>
     </div>
   </div>
 </dialog>
 
 <dialog id="edDlg">
-  <form class="ed" id="edForm">
+  <form class="ed" id="edForm" novalidate>
     <h2>Premios</h2>
-    <p class="note" style="margin-bottom:14px">Servicio y cuántos hay. Más piezas = más espacio en la ruleta. Con 0 sale de la ruleta.</p>
+    <p class="note">El porcentaje es la probabilidad de caer en cada uno. Todo debe sumar 100%.</p>
+    <h3>Servicios</h3>
     <div id="rows"></div>
-    <button type="button" class="ghost" id="add">Agregar premio</button>
+    <button type="button" class="ghost" id="add">Agregar servicio</button>
+    <h3>Casillas sin premio (cada una en 3 espacios intercalados)</h3>
+    <div class="r fixed"><span class="lbl">Otra oportunidad</span><span class="pc"><input id="pAgain" type="number" min="0" max="100" step="0.5" inputmode="decimal" aria-label="Porcentaje de Otra oportunidad"></span><span></span></div>
+    <div class="r fixed"><span class="lbl">Suerte para la próxima</span><span class="pc"><input id="pLose" type="number" min="0" max="100" step="0.5" inputmode="decimal" aria-label="Porcentaje de Suerte para la próxima"></span><span></span></div>
+    <div class="sum"><span>Total</span><b id="sumv"></b></div>
+    <p class="err" id="err"></p>
     <div class="foot">
       <button type="button" class="ghost" id="reset">Borrar ganadoras</button>
       <span style="display:flex;gap:10px"><button type="button" class="ghost" id="cancel">Cancelar</button><button class="spin" style="padding:12px 26px;font-size:18px;min-height:44px">Guardar</button></span>
@@ -144,78 +180,111 @@ dialog::backdrop{background:rgba(251,250,247,.8);backdrop-filter:blur(4px);-webk
 
 <script>
 {
-const KEY='mt-ruleta-v1';
-const DEF=[["Manicure Shellac",3],["Pedicure spa",2],["Corte y peinado",2],["Tratamiento capilar",1],["Diseño de cejas",3],["Café y postre",4]];
-const FILLS=['#FFFFFF','#9B7A3E','#F5EDD9','#6B5325','#E8D4B0','#C9A45C'];
+const KEY='mt-ruleta-v2';
+const DEF={prizes:[["Diseño de ceja con pinza",15],["Laminado de ceja",15],["Ampolleta Kevin Murphy",10],["Estilizado con Dyson",15],["Epic Shellac CND",2.5],["Pedicure Shellac CND",2.5]].map(([name,pct])=>({name,pct})),again:20,lose:20};
+const PFILL=['#FFFFFF','#9B7A3E','#F5EDD9','#6B5325','#E8D4B0','#C9A45C'];
 const DARKFILL=new Set(['#9B7A3E','#6B5325']);
-let st={prizes:DEF.map(([name,qty])=>({name,qty})),hist:[],sound:true};
+const SPECIAL={again:{name:'Otra oportunidad',fill:'#0F0F10',ink:'#E8D4B0'},lose:{name:'Suerte para la próxima',fill:'#E8E4DC',ink:'#6B6660'}};
+const SPLIT=3;
+let st={prizes:DEF.prizes,again:DEF.again,lose:DEF.lose,hist:[],sound:true};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.prizes))st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let rot=0,spinning=false,segs=[],current=null,nPegs=24;
+const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',')+'%';
+let rot=0,spinning=false,segs=[],current=null,nPegs=24,fresh=false;
 
-const live=()=>st.prizes.map((p,i)=>({...p,i})).filter(p=>p.qty>0&&p.name.trim());
-const fillFor=(k,n)=>(n>1&&k===n-1&&k%FILLS.length===0)?FILLS[2]:FILLS[k%FILLS.length];
+function layout(){
+  const P=st.prizes.filter(p=>p.name.trim()&&p.pct>0).map((p,k)=>({kind:'prize',name:p.name,w:p.pct,fill:PFILL[k%PFILL.length]}));
+  const sp=[];for(let i=0;i<SPLIT;i++){if(st.again>0)sp.push({kind:'again',name:SPECIAL.again.name,w:st.again/SPLIT,fill:SPECIAL.again.fill,ink:SPECIAL.again.ink});if(st.lose>0)sp.push({kind:'lose',name:SPECIAL.lose.name,w:st.lose/SPLIT,fill:SPECIAL.lose.fill,ink:SPECIAL.lose.ink})}
+  if(!P.length)return sp;
+  const out=[];let used=0;
+  P.forEach((p,i)=>{out.push(p);const upto=Math.round((i+1)*sp.length/P.length);while(used<upto)out.push(sp[used++])});
+  while(used<sp.length)out.push(sp[used++]);
+  return out;
+}
 const pt=(r,a)=>{const t=(a-90)*Math.PI/180;return[500+r*Math.cos(t),500+r*Math.sin(t)]};
-function lines(name){const w=name.split(' ');if(name.length<=13||w.length<2)return[name];let best=[name],m=1e9;for(let k=1;k<w.length;k++){const a=w.slice(0,k).join(' '),b=w.slice(k).join(' '),d=Math.max(a.length,b.length);if(d<m){m=d;best=[a,b]}}return best}
+function split2(name){const w=name.split(' ');if(w.length<2)return null;let best=null,m=1e9;for(let k=1;k<w.length;k++){const a=w.slice(0,k).join(' '),b=w.slice(k).join(' '),d=Math.max(a.length,b.length);if(d<m){m=d;best=[a,b]}}return best}
+function fit(name,sw){
+  const L=270,R=250,wid=2*Math.PI*R*sw/360*.82;
+  const size=ls=>Math.min(44,L/(Math.max(...ls.map(l=>l.length))*.5),wid/(ls.length*1.08));
+  const one=[name],two=split2(name);let ls=one,fs=size(one);
+  if(two){const f2=size(two);if(f2>fs*1.12){ls=two;fs=f2}}
+  return{ls,fs:Math.max(13,fs)};
+}
 
 function draw(){
-  const L=live(),tot=L.reduce((s,p)=>s+p.qty,0);segs=[];
-  let a=0,html='',pegs='';
-  if(!tot){$('wheel').innerHTML='<circle cx="500" cy="500" r="462" fill="#F5F3EE"/><text x="500" y="300" text-anchor="middle" fill="#A19A90" font-size="40" font-family="Inter">Sin premios</text>';return}
-  L.forEach((p,k)=>{
-    const sw=360*p.qty/tot,b=a+sw,fill=fillFor(k,L.length);
+  const S=layout(),tot=S.reduce((s,x)=>s+x.w,0);segs=[];
+  let a=0,html='';
+  if(!tot){$('wheel').innerHTML='<circle cx="500" cy="500" r="462" fill="#F5F3EE"/>';return}
+  S.forEach(x=>{
+    const sw=360*x.w/tot,b=a+sw;
     const [x1,y1]=pt(462,a),[x2,y2]=pt(462,b),large=sw>180?1:0;
-    html+=L.length===1?`<circle cx="500" cy="500" r="462" fill="${fill}"/>`:`<path d="M500 500 L${x1} ${y1} A462 462 0 ${large} 1 ${x2} ${y2}Z" fill="${fill}" stroke="#E8D4B0" stroke-width="3"/>`;
-    const mid=a+sw/2,ls=lines(p.name),fs=Math.max(22,Math.min(44,sw*1.4,640/Math.max(...ls.map(l=>l.length))));
-    const ink=DARKFILL.has(fill)?'#FFFFFF':'#0F0F10';
-    const flip=mid>180&&mid<360;
-    html+=`<g transform="rotate(${flip?mid+90:mid-90} 500 500)"><text text-anchor="${flip?'start':'end'}" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="${fs}" fill="${ink}">`+ls.map((l,j)=>`<tspan x="${flip?75:925}" y="${500+(ls.length===1?fs*.35:(j===0?-fs*.2:fs*.85))}">${esc(l)}</tspan>`).join('')+`</text></g>`;
-    segs.push({p,a,b});a=b;
+    html+=S.length===1?`<circle cx="500" cy="500" r="462" fill="${x.fill}"/>`:`<path d="M500 500 L${x1} ${y1} A462 462 0 ${large} 1 ${x2} ${y2}Z" fill="${x.fill}" stroke="#E8D4B0" stroke-width="3"/>`;
+    const mid=a+sw/2,{ls,fs}=fit(x.name,sw),flip=mid>180&&mid<360;
+    const ink=x.ink||(DARKFILL.has(x.fill)?'#FFFFFF':'#0F0F10');
+    const style=x.kind==='prize'?`font-family="Playfair Display,Georgia,serif" font-weight="700"`:`font-family="Playfair Display,Georgia,serif" font-weight="600" font-style="italic"`;
+    html+=`<g transform="rotate(${flip?mid+90:mid-90} 500 500)"><text text-anchor="${flip?'start':'end'}" ${style} font-size="${fs.toFixed(1)}" fill="${ink}">`+ls.map((l,j)=>`<tspan x="${flip?75:925}" y="${(500+(ls.length===1?fs*.35:(j===0?-fs*.2:fs*.85))).toFixed(1)}">${esc(l)}</tspan>`).join('')+`</text></g>`;
+    segs.push({x,a,b});a=b;
   });
-  nPegs=Math.max(12,Math.min(36,L.length*4));
-  for(let i=0;i<nPegs;i++){const[x,y]=pt(481,i*360/nPegs);pegs+=`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#6B5325" stroke-width="2.5"/>`}
-  $('wheel').innerHTML=html+pegs;
+  nPegs=Math.max(12,Math.min(36,S.length*2));
+  for(let i=0;i<nPegs;i++){const[px,py]=pt(481,i*360/nPegs);html+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="#fff" stroke="#6B5325" stroke-width="2.5"/>`}
+  $('wheel').innerHTML=html;
   $('wheel').style.transform=`rotate(${rot}deg)`;
 }
 function panel(){
-  const tot=st.prizes.reduce((s,p)=>s+Math.max(0,p.qty),0);
-  $('sub').innerHTML=tot?`Quedan <b>${tot}</b> ${tot===1?'premio':'premios'} en la ruleta`:'Ya se entregaron todos los premios';
-  const L=live();
-  $('plist').innerHTML=st.prizes.filter(p=>p.name.trim()).map(p=>{const k=L.findIndex(q=>q.name===p.name);const c=k<0?'#F5F3EE':fillFor(k,L.length);return`<li class="${p.qty>0?'':'out'}"><span class="sw" style="background:${c}"></span>${esc(p.name)}<span class="n">${p.qty}</span></li>`}).join('');
-  $('hpanel').hidden=!st.hist.length;
-  $('hlist').innerHTML=st.hist.slice().reverse().slice(0,6).map(h=>`<li><time>${esc(h.t)}</time>${esc(h.prize)}${h.who?' · '+esc(h.who):''}</li>`).join('');
-  $('spin').disabled=!L.length;$('snd').textContent='Sonido: '+(st.sound?'sí':'no');$('snd').setAttribute('aria-pressed',st.sound);
+  const P=st.prizes.filter(p=>p.name.trim()&&p.pct>0),win=P.reduce((s,p)=>s+p.pct,0);
+  $('sub').innerHTML=`<b>${fmt(win)}</b> de los giros gana un servicio`;
+  $('plist').innerHTML=P.map((p,k)=>`<li><span class="sw" style="background:${PFILL[k%PFILL.length]}"></span>${esc(p.name)}<span class="n">${fmt(p.pct)}</span></li>`).join('')+
+    [['again',st.again],['lose',st.lose]].filter(([,v])=>v>0).map(([k,v],i)=>`<li class="alt${i===0?' sep':''}"><span class="sw" style="background:${SPECIAL[k].fill}"></span>${SPECIAL[k].name}<span class="n">${fmt(v)}</span></li>`).join('');
+  const H=st.hist;
+  $('htitle').textContent=H.length?`Ganadoras (${H.length})`:'Ganadoras';
+  $('hlist').innerHTML=H.length?H.map((h,i)=>({h,i})).reverse().map(({h,i},j)=>`<li class="${j===0&&fresh?'new':''}"><span class="no">${i+1}.</span><span class="who">${esc(h.who||'Ganadora '+(i+1))}</span><time>${esc(h.t)}</time><span class="pz">${esc(h.prize)}</span></li>`).join(''):'<li class="empty">Aún no hay ganadoras. ¡Gira la ruleta!</li>';
+  $('hlist').scrollTop=0;fresh=false;
+  $('spin').disabled=!segs.length;$('snd').textContent='Sonido: '+(st.sound?'sí':'no');$('snd').setAttribute('aria-pressed',st.sound);
 }
 
 let ac=null;
 function tick(f=1400,d=.03,v=.08){if(!st.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function fanfare(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tick(f,.35,.12),i*130))}
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tick(f,.35,.12),i*130));
+const chime=()=>[659,880].forEach((f,i)=>setTimeout(()=>tick(f,.3,.1),i*150));
+const sad=()=>[440,349].forEach((f,i)=>setTimeout(()=>tick(f,.35,.08),i*220));
 const rnd=()=>{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]/4294967296};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function spin(){
-  if(spinning)return;const L=live();if(!L.length)return;
+  if(spinning||!segs.length)return;
   if(ac&&ac.state==='suspended')ac.resume();tick(800,.01,.001);
-  const tot=L.reduce((s,p)=>s+p.qty,0);let r=rnd()*tot,win=segs[0];
-  for(const s of segs){r-=s.p.qty;if(r<0){win=s;break}}
-  const span=win.b-win.a,target=win.a+span*(.15+.7*rnd());
+  const tot=segs.reduce((s,g)=>s+g.x.w,0);let r=rnd()*tot,win=segs[segs.length-1];
+  for(const g of segs){r-=g.x.w;if(r<0){win=g;break}}
+  const target=win.a+(win.b-win.a)*(.15+.7*rnd());
   const base=((rot%360)+360)%360,delta=((360-target)-base+720)%360;
   const end=rot+delta+360*(reduce?1:6+Math.floor(rnd()*3)),start=rot,dur=reduce?1200:6500,t0=performance.now();
-  spinning=true;$('spin').disabled=true;current=win.p;
+  spinning=true;$('spin').disabled=true;current=win.x;
   const seg=360/nPegs;let lastPeg=Math.floor(start/seg);
   const step=now=>{
     const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,4);rot=start+(end-start)*e;
     $('wheel').style.transform=`rotate(${rot}deg)`;
     const peg=Math.floor(rot/seg);if(peg!==lastPeg){lastPeg=peg;tick();$('needle').style.transform='rotate(-9deg)';setTimeout(()=>$('needle').style.transform='',60)}
-    if(t<1)requestAnimationFrame(step);else{spinning=false;showWin()}
+    if(t<1)requestAnimationFrame(step);else{spinning=false;showResult()}
   };requestAnimationFrame(step);
 }
-function showWin(){$('wp').textContent=current.name;$('wname').value='';fanfare();confetti();$('winDlg').showModal()}
-$('give').onclick=()=>{const p=st.prizes[current.i];if(p&&p.qty>0)p.qty--;const d=new Date();st.hist.push({prize:current.name,who:$('wname').value.trim(),t:d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})});save();$('winDlg').close();draw();panel()};
+function showResult(){
+  const k=current.kind;
+  $('wname').value='';$('wname').hidden=k!=='prize';$('undo').hidden=k!=='prize';$('wm').hidden=k==='prize';
+  if(k==='prize'){$('wk').textContent='¡Felicidades! Ganaste';$('wp').textContent=current.name;$('give').textContent='Anotar ganadora';$('undo').textContent='No cuenta, volver a girar';fanfare();confetti()}
+  else if(k==='again'){$('wk').textContent='¡Casi!';$('wp').textContent='¡Otra oportunidad!';$('wm').textContent='Gira de nuevo la ruleta.';$('give').textContent='Girar otra vez';chime()}
+  else{$('wk').textContent='Gracias por participar';$('wp').textContent='¡Suerte para la próxima!';$('wm').textContent='Esta vez no hubo premio.';$('give').textContent='Siguiente';sad()}
+  $('winDlg').showModal();
+}
+$('give').onclick=()=>{
+  const k=current.kind;
+  if(k==='prize'){st.hist.push({prize:current.name,who:$('wname').value.trim(),t:new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})});save();fresh=true}
+  $('winDlg').close();panel();
+  if(k==='again')setTimeout(spin,250);
+};
 $('undo').onclick=()=>{$('winDlg').close();panel()};
-$('winDlg').addEventListener('close',()=>{$('spin').disabled=!live().length});
+$('winDlg').addEventListener('close',()=>{$('spin').disabled=!segs.length});
 $('spin').onclick=spin;$('box').onclick=spin;
 document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!document.querySelector('dialog[open]')&&e.target===document.body){e.preventDefault();spin()}});
 
@@ -228,14 +297,21 @@ function confetti(){
     if(now-t0<3200)requestAnimationFrame(f);else x.clearRect(0,0,W,H)};requestAnimationFrame(f);
 }
 
-function row(p){return`<div class="r"><input value="${esc(p.name)}" placeholder="Servicio" aria-label="Servicio"><input type="number" min="0" max="99" value="${p.qty}" aria-label="Cantidad"><button type="button" class="x" aria-label="Quitar">×</button></div>`}
-function openEd(){$('rows').innerHTML=st.prizes.map(row).join('');$('edDlg').showModal()}
-$('rows').addEventListener('click',e=>{if(e.target.classList.contains('x'))e.target.parentElement.remove()});
-$('add').onclick=()=>{$('rows').insertAdjacentHTML('beforeend',row({name:'',qty:1}));$('rows').lastElementChild.querySelector('input').focus()};
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?Math.max(0,Math.min(100,n)):0};
+function row(p){return`<div class="r"><input value="${esc(p.name)}" placeholder="Servicio" aria-label="Servicio"><span class="pc"><input type="number" min="0" max="100" step="0.5" inputmode="decimal" value="${p.pct}" aria-label="Porcentaje"></span><button type="button" class="x" aria-label="Quitar">×</button></div>`}
+function readEd(){return{prizes:[...$('rows').children].map(r=>{const i=r.querySelectorAll('input');return{name:i[0].value.trim(),pct:num(i[1].value)}}).filter(p=>p.name),again:num($('pAgain').value),lose:num($('pLose').value)}}
+function sumEd(){const d=readEd(),t=Math.round((d.prizes.reduce((s,p)=>s+p.pct,0)+d.again+d.lose)*100)/100;$('sumv').textContent=fmt(t);$('sumv').style.color=Math.abs(t-100)<.01?'var(--gold)':'var(--danger)';return{d,t}}
+function openEd(){$('rows').innerHTML=st.prizes.map(row).join('');$('pAgain').value=st.again;$('pLose').value=st.lose;$('err').textContent='';$('reset').textContent='Borrar ganadoras';delete $('reset').dataset.c;sumEd();$('edDlg').showModal()}
+$('edForm').addEventListener('input',()=>{sumEd();$('err').textContent=''});
+$('rows').addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.parentElement.remove();sumEd()}});
+$('add').onclick=()=>{$('rows').insertAdjacentHTML('beforeend',row({name:'',pct:0}));$('rows').lastElementChild.querySelector('input').focus()};
 $('cancel').onclick=()=>$('edDlg').close();
 $('reset').onclick=e=>{if(e.target.dataset.c){st.hist=[];save();panel();e.target.textContent='Ganadoras borradas';delete e.target.dataset.c}else{e.target.dataset.c=1;e.target.textContent='Toca otra vez para borrar'}};
-$('edForm').addEventListener('submit',e=>{e.preventDefault();st.prizes=[...$('rows').children].map(r=>{const i=r.querySelectorAll('input');return{name:i[0].value.trim(),qty:Math.max(0,Math.min(99,parseInt(i[1].value)||0))}}).filter(p=>p.name);save();$('edDlg').close();draw();panel()});
-$('edit').onclick=()=>{$('reset').textContent='Borrar ganadoras';delete $('reset').dataset.c;openEd()};
+$('edForm').addEventListener('submit',e=>{e.preventDefault();const{d,t}=sumEd();
+  if(!d.prizes.length){$('err').textContent='Agrega al menos un servicio.';return}
+  if(Math.abs(t-100)>=.01){$('err').textContent=`Ajusta los porcentajes: suman ${fmt(t)} y deben sumar 100%.`;return}
+  st.prizes=d.prizes;st.again=d.again;st.lose=d.lose;save();$('edDlg').close();draw();panel()});
+$('edit').onclick=openEd;
 $('snd').onclick=()=>{st.sound=!st.sound;save();panel()};
 $('full').onclick=()=>{const d=document.documentElement;try{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=(d.requestFullscreen||d.webkitRequestFullscreen);r&&r.call(d)}}catch(e){}};
 
