@@ -162,7 +162,7 @@ dialog::backdrop{background:rgba(251,250,247,.8);backdrop-filter:blur(4px);-webk
 <dialog id="edDlg">
   <form class="ed" id="edForm" novalidate>
     <h2>Premios</h2>
-    <p class="note">El porcentaje es la probabilidad de caer en cada uno. Todo debe sumar 100%.</p>
+    <p class="note">El porcentaje es la probabilidad real de caer en cada uno; en la ruleta todos los gajos se ven del mismo tamaño y los porcentajes no se muestran. Todo debe sumar 100%.</p>
     <h3>Servicios</h3>
     <div id="rows"></div>
     <button type="button" class="ghost" id="add">Agregar servicio</button>
@@ -182,9 +182,9 @@ dialog::backdrop{background:rgba(251,250,247,.8);backdrop-filter:blur(4px);-webk
 {
 const KEY='mt-ruleta-v2';
 const DEF={prizes:[["Diseño de ceja con pinza",15],["Laminado de ceja",15],["Ampolleta Kevin Murphy",10],["Estilizado con Dyson",15],["Epic Shellac CND",2.5],["Pedicure Shellac CND",2.5]].map(([name,pct])=>({name,pct})),again:20,lose:20};
-const PFILL=['#FFFFFF','#9B7A3E','#F5EDD9','#6B5325','#E8D4B0','#C9A45C'];
-const DARKFILL=new Set(['#9B7A3E','#6B5325']);
-const SPECIAL={again:{name:'Otra oportunidad',fill:'#0F0F10',ink:'#E8D4B0'},lose:{name:'Suerte para la próxima',fill:'#E8E4DC',ink:'#6B6660'}};
+const PFILL=['#C9A45C','#9B7A3E','#F5EDD9','#6B5325','#E8D4B0','#B08A4A'];
+const DARKFILL=new Set(['#9B7A3E','#6B5325','#B08A4A']);
+const SPECIAL={again:{name:'Otra oportunidad',fill:'#0F0F10',ink:'#E8D4B0'},lose:{name:'Suerte para la próxima',fill:'#FFFFFF',ink:'#6B6660'}};
 const SPLIT=3;
 let st={prizes:DEF.prizes,again:DEF.again,lose:DEF.lose,hist:[],sound:true};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.prizes))st=Object.assign(st,s)}catch(e){}
@@ -195,8 +195,9 @@ const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',')+'%';
 let rot=0,spinning=false,segs=[],current=null,nPegs=24,fresh=false;
 
 function layout(){
-  const P=st.prizes.filter(p=>p.name.trim()&&p.pct>0).map((p,k)=>({kind:'prize',name:p.name,w:p.pct,fill:PFILL[k%PFILL.length]}));
-  const sp=[];for(let i=0;i<SPLIT;i++){if(st.again>0)sp.push({kind:'again',name:SPECIAL.again.name,w:st.again/SPLIT,fill:SPECIAL.again.fill,ink:SPECIAL.again.ink});if(st.lose>0)sp.push({kind:'lose',name:SPECIAL.lose.name,w:st.lose/SPLIT,fill:SPECIAL.lose.fill,ink:SPECIAL.lose.ink})}
+  /* w = tamaño del gajo (todos iguales); p = probabilidad real */
+  const P=st.prizes.filter(p=>p.name.trim()&&p.pct>0).map((p,k)=>({kind:'prize',name:p.name,w:1,p:p.pct,fill:PFILL[k%PFILL.length]}));
+  const sp=[];for(let i=0;i<SPLIT;i++){if(st.again>0)sp.push({kind:'again',name:SPECIAL.again.name,w:1,p:st.again/SPLIT,fill:SPECIAL.again.fill,ink:SPECIAL.again.ink});if(st.lose>0)sp.push({kind:'lose',name:SPECIAL.lose.name,w:1,p:st.lose/SPLIT,fill:SPECIAL.lose.fill,ink:SPECIAL.lose.ink})}
   if(!P.length)return sp;
   const out=[];let used=0;
   P.forEach((p,i)=>{out.push(p);const upto=Math.round((i+1)*sp.length/P.length);while(used<upto)out.push(sp[used++])});
@@ -233,10 +234,10 @@ function draw(){
   $('wheel').style.transform=`rotate(${rot}deg)`;
 }
 function panel(){
-  const P=st.prizes.filter(p=>p.name.trim()&&p.pct>0),win=P.reduce((s,p)=>s+p.pct,0);
-  $('sub').innerHTML=`<b>${fmt(win)}</b> de los giros gana un servicio`;
-  $('plist').innerHTML=P.map((p,k)=>`<li><span class="sw" style="background:${PFILL[k%PFILL.length]}"></span>${esc(p.name)}<span class="n">${fmt(p.pct)}</span></li>`).join('')+
-    [['again',st.again],['lose',st.lose]].filter(([,v])=>v>0).map(([k,v],i)=>`<li class="alt${i===0?' sep':''}"><span class="sw" style="background:${SPECIAL[k].fill}"></span>${SPECIAL[k].name}<span class="n">${fmt(v)}</span></li>`).join('');
+  const P=st.prizes.filter(p=>p.name.trim()&&p.pct>0);
+  $('sub').textContent='Gira y llévate un servicio de My Time';
+  $('plist').innerHTML=P.map((p,k)=>`<li><span class="sw" style="background:${PFILL[k%PFILL.length]}"></span>${esc(p.name)}</li>`).join('')+
+    [['again',st.again],['lose',st.lose]].filter(([,v])=>v>0).map(([k],i)=>`<li class="alt${i===0?' sep':''}"><span class="sw" style="background:${SPECIAL[k].fill}"></span>${SPECIAL[k].name}</li>`).join('');
   const H=st.hist;
   $('htitle').textContent=H.length?`Ganadoras (${H.length})`:'Ganadoras';
   $('hlist').innerHTML=H.length?H.map((h,i)=>({h,i})).reverse().map(({h,i},j)=>`<li class="${j===0&&fresh?'new':''}"><span class="no">${i+1}.</span><span class="who">${esc(h.who||'Ganadora '+(i+1))}</span><time>${esc(h.t)}</time><span class="pz">${esc(h.prize)}</span></li>`).join(''):'<li class="empty">Aún no hay ganadoras. ¡Gira la ruleta!</li>';
@@ -255,8 +256,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function spin(){
   if(spinning||!segs.length)return;
   if(ac&&ac.state==='suspended')ac.resume();tick(800,.01,.001);
-  const tot=segs.reduce((s,g)=>s+g.x.w,0);let r=rnd()*tot,win=segs[segs.length-1];
-  for(const g of segs){r-=g.x.w;if(r<0){win=g;break}}
+  const tot=segs.reduce((s,g)=>s+g.x.p,0);let r=rnd()*tot,win=segs[segs.length-1];
+  for(const g of segs){r-=g.x.p;if(r<0){win=g;break}}
   const target=win.a+(win.b-win.a)*(.15+.7*rnd());
   const base=((rot%360)+360)%360,delta=((360-target)-base+720)%360;
   const end=rot+delta+360*(reduce?1:6+Math.floor(rnd()*3)),start=rot,dur=reduce?1200:6500,t0=performance.now();
